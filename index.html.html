@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İnsanlığın İzi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zemin:#E4E8EC; --yuzey:#F3F5F7; --murekkep:#1E2A36; --soluk:#5A6775;
+  --okra:#9C5F12; --lapis:#2F5E96; --cizgi:#C3CBD3;
+  --yesil:#2E7D4F; --amber:#A8650A; --mor:#6B4C9A;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#18212B; --yuzey:#212C38; --murekkep:#E3E7EB; --soluk:#9AA7B4;
+    --okra:#D9A04A; --lapis:#7FA8DA; --cizgi:#34424F;
+    --yesil:#6CC08F; --amber:#E2A64C; --mor:#B39AE0;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--zemin); color:var(--murekkep);
+  font-family:Spectral, Georgia, "Times New Roman", serif;
+  font-size:1.06rem; line-height:1.7;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a{color:var(--lapis)}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--okra); outline-offset:2px}
+
+/* Üst bar */
+.ust{
+  position:sticky; top:0; z-index:10; background:var(--zemin);
+  border-bottom:1px solid var(--cizgi);
+  padding:calc(.5rem + env(safe-area-inset-top,0px)) 1rem .5rem;
+}
+.ust-ic{max-width:60rem; margin:0 auto; display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.logo{font-family:Cinzel, Georgia, serif; font-weight:700; font-size:1.15rem; text-decoration:none; color:var(--murekkep); margin-right:auto}
+.ust select,.ust input{
+  background:var(--yuzey); color:var(--murekkep); border:1px solid var(--cizgi);
+  border-radius:6px; padding:.35rem .6rem; font-size:.95rem;
+}
+.ust input{flex:1 1 100%}
+.menu{display:flex; gap:.25rem; overflow-x:auto; flex:1 1 100%; scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{white-space:nowrap; text-decoration:none; color:var(--murekkep); padding:.25rem .7rem; border-radius:999px; font-size:.95rem; border:1px solid var(--cizgi)}
+.menu a.aktif{background:var(--murekkep); color:var(--zemin); border-color:var(--murekkep)}
+
+main{max-width:60rem; margin:0 auto; padding:1.5rem 1rem 5rem}
+h1{font-family:Cinzel, Georgia, serif; font-weight:700; font-size:clamp(2.2rem,8vw,4.6rem); line-height:1.05; letter-spacing:.03em; margin:1rem 0 .75rem}
+h2{font-family:Cinzel, Georgia, serif; font-weight:500; font-size:clamp(1.4rem,4.5vw,1.9rem); margin:2.5rem 0 1rem}
+h3{font-size:1.15rem; margin:.1rem 0 .3rem; line-height:1.35}
+.giris{font-size:1.15rem; color:var(--soluk); font-style:italic; max-width:38rem}
+.duyuru{background:var(--yuzey); border-left:4px solid var(--lapis); padding:.6rem .9rem; margin:1rem 0; font-size:.95rem}
+
+/* Uzun zaman çizgisi */
+.hat-kutu{overflow-x:auto; margin:2rem -1rem; padding:0 1rem 1rem}
+.hat{position:relative; display:flex; min-width:max-content; padding:2.4rem 0 0}
+.hat::before{content:""; position:absolute; left:0; right:0; top:3.25rem; height:4px; background:linear-gradient(90deg,#3B3A5C,#6B4E2E,#8A5A1C,#7A2E2E,#2E5A4A,#2F4F86,#4A3A78,#1F6E78); border-radius:2px}
+.dugum{position:relative; width:10.5rem; text-align:center; text-decoration:none; color:var(--murekkep); padding:0 .4rem}
+.dugum .nokta{display:block; width:1.4rem; height:1.4rem; margin:0 auto .6rem; border-radius:50%; border:4px solid var(--zemin); background:var(--renk); position:relative; z-index:1; transition:transform .15s}
+.dugum:hover .nokta,.dugum:focus-visible .nokta{transform:scale(1.35)}
+.dugum b{display:block; font-family:Cinzel, Georgia, serif; font-size:.95rem}
+.dugum small{display:block; color:var(--soluk); font-size:.8rem; line-height:1.3}
+.kisayol{display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.75rem}
+.kisayol a{display:block; padding:1rem; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:8px; text-decoration:none; color:var(--murekkep)}
+.kisayol a span{display:block; color:var(--soluk); font-size:.92rem}
+
+/* Kartlar */
+.baslik-cag{border-left:8px solid var(--renk); padding-left:1rem}
+.liste{display:grid; gap:1rem}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:8px; padding:1rem; display:grid; gap:.25rem; scroll-margin-top:9rem}
+.kart.vurgu{outline:3px solid var(--okra)}
+.kart figure{margin:.5rem 0 0; display:none}
+.kart figure.hazir{display:block}
+.kart img{max-width:100%; max-height:16rem; border-radius:6px; display:block; object-fit:cover}
+.kart figcaption{font-size:.8rem; color:var(--soluk)}
+.tarih{font-weight:600; color:var(--okra); font-size:.92rem}
+.kart p{margin:0}
+.kart dl{margin:.25rem 0 0; display:grid; grid-template-columns:auto 1fr; gap:.15rem .75rem}
+.kart dt{font-weight:600}
+.kart dd{margin:0}
+.rozet{justify-self:start; font-size:.8rem; padding:.05rem .55rem; border-radius:999px; border:1px solid currentColor}
+.rozet.kanitli{color:var(--yesil)} .rozet.kismi{color:var(--amber)} .rozet.dini{color:var(--mor)}
+.kaynak{font-size:.88rem}
+
+/* Test */
+.test{background:var(--yuzey); border:2px dashed var(--okra); border-radius:10px; padding:1rem 1.2rem; margin-top:2.5rem}
+.soru{margin:1rem 0}
+.soru p{font-weight:600; margin:0 0 .4rem}
+.secenek{display:block; width:100%; text-align:left; margin:.3rem 0; padding:.55rem .8rem; border-radius:6px; border:1px solid var(--cizgi); background:var(--zemin); color:var(--murekkep); cursor:pointer}
+.secenek.dogru{border-color:var(--yesil); background:color-mix(in srgb, var(--yesil) 18%, var(--zemin))}
+.secenek.yanlis{border-color:#C0392B; background:color-mix(in srgb, #C0392B 15%, var(--zemin))}
+.sonuc{font-size:1.2rem; font-weight:600; margin-top:1rem}
+.dugme{padding:.55rem 1.1rem; border-radius:6px; border:none; background:var(--murekkep); color:var(--zemin); cursor:pointer}
+
+/* Saatler */
+.saatler{display:grid; grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr)); gap:.75rem}
+.saat{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:8px; padding:.8rem 1rem}
+.saat b{display:block}
+.saat .zaman{font-size:1.7rem; font-variant-numeric:tabular-nums; font-weight:600}
+.saat small{color:var(--soluk)}
+
+/* Sor */
+.sor-form{display:flex; gap:.5rem; flex-wrap:wrap}
+.sor-form input{flex:1 1 14rem; padding:.6rem .9rem; border-radius:6px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--murekkep)}
+.cevap{margin-top:1.25rem}
+.bos{color:var(--soluk); font-style:italic}
+footer{text-align:center; color:var(--soluk); font-size:.88rem; padding:2rem 1rem 3rem}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <div class="ust-ic">
+    <a href="#" class="logo">İnsanlığın İzi</a>
+    <select id="dil" aria-label="Dil / Language / Idioma">
+      <option value="tr">Türkçe</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
+    <input type="search" id="ara" autocomplete="off">
+    <nav class="menu" id="menu"></nav>
+  </div>
+</header>
+
+<main id="icerik"></main>
+<footer id="altbilgi"></footer>
+
+<script>
+/* ==================================================================
+   ARAYÜZ METİNLERİ (3 dil)
+   ================================================================== */
+const T = {
+  tr:{ ana:"Zaman Çizgisi", pey:"Peygamberler", din:"Dinler", saat:"Dünya Saatleri", sor:"Bana Sor",
+    araYer:"Sitede ara: olay, kişi, yıl…", giris:"Evrenin doğuşundan bugüne insanlığın bıraktığı izler. Bir çağa dokun, o döneme git.",
+    olaylar:"Önemli olaylar", tarim:"Tarım", ekonomi:"Ekonomi", icatlar:"Buluşlar ve icatlar", savaslar:"Savaşlar", peygamberler:"Bu dönemde yaşadığı anlatılan peygamberler",
+    sebep:"Sebep", sonuc:"Sonuç", kaynak:"Kaynak", kitaplar:"Geçtiği kitaplar", mezar:"Mezarı (geleneksel)", kanit:"Tarihsel kanıt", donem:"Dönem",
+    kanitli:"Kanıtlanmış", kismi:"Kısmi kanıt / tartışmalı", dini:"Dini anlatı – tarihsel kanıt yok",
+    test:"Bilgi tarama testi", tekrar:"Tekrar dene", puan:(a,b)=>`${b} sorudan ${a} doğru!`,
+    m3:"Tarih profesörü oldun! 🏆", m2:"Çok iyi, neredeyse kusursuz! 🌟", m1:"Fena değil, bir tur daha? 📜", m0:"Zaman makinesine geri dön! ⏳",
+    pGiris:"Kutsal kitaplarda adı geçen peygamberler; tarihin onlar hakkında neyi kanıtlayabildiği ve geleneğe göre mezarlarının nerede olduğu.",
+    dGiris:"Dünyanın büyük dinleri, ortaya çıkış zamanları ve kutsal metinleri.", ortaya:"Ortaya çıkış", kutsal:"Kutsal metin",
+    sGiris:"Dünyanın önemli şehirlerinde şu an saat kaç?",
+    sorGiris:"Aklına takılan herhangi bir şeyi yaz. Önce sitede, sonra Wikipedia’da arayıp cevabı getiririm.", sorDugme:"Sor", sorYer:"Örn: Piramitler nasıl yapıldı?",
+    yukleniyor:"Aranıyor…", bulunamadi:"Bir şey bulunamadı. Farklı kelimelerle dene.", sitede:"Sitede bulunanlar", wiki:"Wikipedia’dan",
+    sonucYok:"Bu aramayla eşleşen bir şey yok. Başka bir kelime ya da yıl dene.", aramaSonuc:q=>`“${q}” için sonuçlar`,
+    ceviri:"", alt:"Bilgiler genel bilgilendirme amaçlıdır. Resimler ve kaynaklar Wikipedia’dan alınır." },
+  en:{ ana:"Timeline", pey:"Prophets", din:"Religions", saat:"World Clocks", sor:"Ask Anything",
+    araYer:"Search the site: event, person, year…", giris:"The traces humanity has left, from the birth of the universe to today. Tap an era to open it.",
+    olaylar:"Key events", tarim:"Agriculture", ekonomi:"Economy", icatlar:"Discoveries and inventions", savaslar:"Wars", peygamberler:"Prophets said to have lived in this era",
+    sebep:"Cause", sonuc:"Result", kaynak:"Source", kitaplar:"Mentioned in", mezar:"Tomb (traditional)", kanit:"Historical evidence", donem:"Period",
+    kanitli:"Proven", kismi:"Partial evidence / debated", dini:"Religious tradition – no historical evidence",
+    test:"Knowledge quiz", tekrar:"Try again", puan:(a,b)=>`${a} of ${b} correct!`,
+    m3:"You’re a history professor! 🏆", m2:"Great, almost perfect! 🌟", m1:"Not bad, one more round? 📜", m0:"Back to the time machine! ⏳",
+    pGiris:"Prophets named in the holy books: what history can prove about them and where tradition places their tombs.",
+    dGiris:"The world’s major religions, when they emerged and their sacred texts.", ortaya:"Emerged", kutsal:"Sacred text",
+    sGiris:"What time is it right now in the world’s major cities?",
+    sorGiris:"Type anything you’re curious about. I’ll search this site first, then Wikipedia.", sorDugme:"Ask", sorYer:"E.g. How were the pyramids built?",
+    yukleniyor:"Searching…", bulunamadi:"Nothing found. Try different words.", sitede:"Found on this site", wiki:"From Wikipedia",
+    sonucYok:"Nothing matches this search. Try another word or year.", aramaSonuc:q=>`Results for “${q}”`,
+    ceviri:"The detailed era content is currently in Turkish. English translation is on the way.", alt:"For general information. Images and sources come from Wikipedia." },
+  es:{ ana:"Línea del tiempo", pey:"Profetas", din:"Religiones", saat:"Relojes del mundo", sor:"Pregunta lo que quieras",
+    araYer:"Buscar en el sitio: evento, persona, año…", giris:"Las huellas de la humanidad, desde el nacimiento del universo hasta hoy. Toca una era para abrirla.",
+    olaylar:"Eventos clave", tarim:"Agricultura", ekonomi:"Economía", icatlar:"Descubrimientos e inventos", savaslar:"Guerras", peygamberler:"Profetas que, según la tradición, vivieron en esta era",
+    sebep:"Causa", sonuc:"Resultado", kaynak:"Fuente", kitaplar:"Mencionado en", mezar:"Tumba (tradicional)", kanit:"Evidencia histórica", donem:"Periodo",
+    kanitli:"Comprobado", kismi:"Evidencia parcial / debatido", dini:"Tradición religiosa – sin evidencia histórica",
+    test:"Prueba de conocimientos", tekrar:"Intentar de nuevo", puan:(a,b)=>`¡${a} de ${b} correctas!`,
+    m3:"¡Eres profesor de historia! 🏆", m2:"¡Muy bien, casi perfecto! 🌟", m1:"No está mal, ¿otra ronda? 📜", m0:"¡De vuelta a la máquina del tiempo! ⏳",
+    pGiris:"Profetas nombrados en los libros sagrados: qué puede probar la historia y dónde sitúa la tradición sus tumbas.",
+    dGiris:"Las grandes religiones del mundo, cuándo surgieron y sus textos sagrados.", ortaya:"Surgió", kutsal:"Texto sagrado",
+    sGiris:"¿Qué hora es ahora en las principales ciudades del mundo?",
+    sorGiris:"Escribe lo que quieras saber. Busco primero en este sitio y luego en Wikipedia.", sorDugme:"Preguntar", sorYer:"Ej.: ¿Cómo se construyeron las pirámides?",
+    yukleniyor:"Buscando…", bulunamadi:"No se encontró nada. Prueba con otras palabras.", sitede:"En este sitio", wiki:"De Wikipedia",
+    sonucYok:"Nada coincide con esta búsqueda. Prueba otra palabra o año.", aramaSonuc:q=>`Resultados para “${q}”`,
+    ceviri:"El contenido detallado de las eras está por ahora en turco. La traducción al español está en camino.", alt:"Información general. Las imágenes y fuentes provienen de Wikipedia." }
+};
+
+/* ==================================================================
+   ÇAĞLAR
+   Her bilgi: b=başlık, t=tarih, m=metin, k=kanıt durumu, w=Wikipedia başlığı
+   k: "kanitli" | "kismi" | "dini"
+   Savaşlarda ayrıca: s=sebep, n=sonuç
+   YENİ BİLGİ EKLEMEK İÇİN bir satırı kopyalayıp düzenle.
+   ================================================================== */
+const CAGLAR = [
+{ id:"baslangic", ad:"Başlangıç", ad_en:"The Beginning", ad_es:"El origen", tarih:"13,8 milyar – 300.000 yıl önce", renk:"#3B3A5C",
+  ozet:"İnsanlıktan önceki uzun zaman: evren, Dünya ve yaşam.",
+  olaylar:[
+    {t:"13,8 milyar yıl önce", b:"Büyük Patlama", m:"Evren son derece sıcak ve yoğun bir hâlden genişlemeye başlar. Kozmik mikrodalga arka plan ışıması bunun en güçlü kanıtıdır.", k:"kanitli", w:"Big Bang"},
+    {t:"4,54 milyar yıl önce", b:"Dünya’nın oluşumu", m:"Güneş’in çevresindeki toz ve gaz bulutundan gezegenimiz oluşur. Yaşı göktaşlarının radyometrik tarihlendirmesiyle hesaplanır.", k:"kanitli", w:"Age of Earth"},
+    {t:"3,7 milyar yıl önce ve öncesi", b:"İlk yaşam", m:"Okyanuslarda tek hücreli canlılar ortaya çıkar. Yaşamın tam olarak nasıl başladığı hâlâ araştırılıyor.", k:"kismi", w:"Abiogenesis"},
+    {t:"66 milyon yıl önce", b:"Dinozorların yok oluşu", m:"Meksika’daki Chicxulub’a düşen dev göktaşı kitlesel yok oluşu tetikler ve memelilerin yükselişinin yolu açılır.", k:"kanitli", w:"Cretaceous–Paleogene extinction event"},
+    {t:"2,6 milyon yıl önce", b:"İlk taş aletler", m:"İnsansılar Doğu Afrika’da taşları yontarak alet yapmaya başlar.", k:"kanitli", w:"Oldowan"}
+  ],
+  quiz:[
+    {s:"Evrenin yaşı yaklaşık kaç yıl?", c:["6.000 yıl","13,8 milyar yıl","4,5 milyar yıl","1 milyon yıl"], d:1},
+    {s:"Dinozorların yok oluşuna ne sebep oldu?", c:["Buzul çağı","Dev bir göktaşı","İnsanlar","Volkanik ada"], d:1},
+    {s:"İlk taş aletler hangi kıtada bulundu?", c:["Avrupa","Asya","Afrika","Amerika"], d:2}
+  ]},
+
+{ id:"tarih-oncesi", ad:"Tarih Öncesi", ad_en:"Prehistory", ad_es:"Prehistoria", tarih:"300.000 yıl önce – MÖ 3200", renk:"#6B4E2E",
+  ozet:"Yazının icadından önceki insanlık: avcılıktan tarıma.",
+  olaylar:[
+    {t:"300.000 yıl önce", b:"Homo sapiens", m:"Modern insanın bilinen en eski fosilleri Fas’taki Jebel Irhoud’da bulunmuştur.", k:"kanitli", w:"Homo sapiens"},
+    {t:"70.000–50.000 yıl önce", b:"Afrika’dan çıkış", m:"İnsanlar Asya’ya, Avrupa’ya ve Avustralya’ya yayılır. Genetik ve fosil bulgular bunu destekler.", k:"kanitli", w:"Recent African origin of modern humans"},
+    {t:"MÖ 9600 civarı", b:"Göbekli Tepe", m:"Şanlıurfa’da dikilen dev T biçimli dikilitaşlar, bilinen en eski anıtsal yapılardandır.", k:"kanitli", w:"Göbekli Tepe"}
+  ],
+  tarim:[
+    {t:"MÖ 10.000 civarı", b:"Neolitik devrim", m:"Bereketli Hilal’de buğday ve arpa ekilmeye başlanır; insanlar yerleşik hayata geçer.", k:"kanitli", w:"Neolithic Revolution"},
+    {t:"MÖ 9000 civarı", b:"Hayvanların evcilleştirilmesi", m:"Köpek en az 15.000 yıl önce evcilleşir; ardından koyun, keçi ve sığır gelir.", k:"kanitli", w:"Domestication"},
+    {t:"MÖ 7400 civarı", b:"Çatalhöyük", m:"Konya’daki bu köy, bilinen en büyük ve en eski yerleşimlerden biridir.", k:"kanitli", w:"Çatalhöyük"}
+  ],
+  ekonomi:[
+    {t:"MÖ 10.000 ve sonrası", b:"Takas ve obsidyen ticareti", m:"Anadolu obsidyeni yüzlerce kilometre uzakta bulunur; bu da erken takas ağlarının kanıtıdır.", k:"kanitli", w:"Obsidian"}
+  ],
+  icatlar:[
+    {t:"En az 400.000 yıl önce", b:"Ateşin kontrolü", m:"Düzenli ateş kullanımı pişirmeyi ve soğuktan korunmayı mümkün kılar. Daha eski tarihler tartışmalıdır.", k:"kismi", w:"Control of fire by early humans"},
+    {t:"45.000 yıl önce ve sonrası", b:"Mağara resimleri", m:"Endonezya’dan Fransa’ya kadar insanlar duvarlara hayvanlar ve el izleri çizer.", k:"kanitli", w:"Cave painting"},
+    {t:"20.000 yıl önce", b:"Çanak çömlek", m:"Bilinen en eski seramik kaplar Çin’de bulunmuştur.", k:"kanitli", w:"Pottery"}
+  ],
+  savaslar:[
+    {t:"10.000 yıl önce civarı", b:"Nataruk", s:"Kesin değil; kaynak rekabeti olabileceği düşünülüyor.", n:"Kenya’da bulunan iskeletler, gruplar arası şiddetin bilinen en eski kanıtlarındandır.", k:"kismi", w:"Nataruk"}
+  ],
+  peygamberler:["adem","nuh"],
+  quiz:[
+    {s:"Göbekli Tepe hangi ilimizde?", c:["Konya","Şanlıurfa","Mardin","Kayseri"], d:1},
+    {s:"Neolitik devrimin en önemli değişikliği nedir?", c:["Yazının icadı","Tarıma ve yerleşik hayata geçiş","Demirin bulunması","Paranın icadı"], d:1},
+    {s:"Bilinen en eski Homo sapiens fosilleri hangi ülkede bulundu?", c:["Fas","Türkiye","Çin","İspanya"], d:0}
+  ]},
+
+{ id:"ilk-uygarliklar", ad:"İlk Uygarlıklar", ad_en:"First Civilizations", ad_es:"Primeras civilizaciones", tarih:"MÖ 3200 – MÖ 800", renk:"#8A5A1C",
+  ozet:"Şehirler, krallar, yazı ve kanunlar.",
+  olaylar:[
+    {t:"MÖ 3200", b:"Yazının icadı", m:"Sümerler kil tabletlere çivi yazısı yazar; tarih yazılı olarak başlar.", k:"kanitli", w:"Cuneiform"},
+    {t:"MÖ 2560 civarı", b:"Büyük Piramit", m:"Mısır’da Firavun Keops için yapılan piramit, binlerce yıl dünyanın en yüksek yapısı olarak kalır.", k:"kanitli", w:"Great Pyramid of Giza"},
+    {t:"MÖ 1754 civarı", b:"Hammurabi Kanunları", m:"Babil’de 282 madde taş bir sütuna kazınır.", k:"kanitli", w:"Code of Hammurabi"},
+    {t:"MÖ 1650–1180", b:"Hititler", m:"Anadolu’da Hattuşa merkezli güçlü bir imparatorluk kurulur.", k:"kanitli", w:"Hittites"}
+  ],
+  tarim:[
+    {t:"MÖ 6000 ve sonrası", b:"Sulama kanalları", m:"Dicle ile Fırat’ın ve Nil’in suyu kanallarla tarlalara taşınır; böylece büyük şehirler beslenir.", k:"kanitli", w:"Irrigation"}
+  ],
+  ekonomi:[
+    {t:"MÖ 3000 ve sonrası", b:"Şekel ve ilk muhasebe", m:"Arpa ve belirli ağırlıktaki gümüş değer ölçüsü olarak kullanılır; tapınaklar kayıt tutar.", k:"kanitli", w:"Shekel"},
+    {t:"MÖ 20. yüzyıl", b:"Kültepe (Kaniş)", m:"Asurlu tüccarlar Kayseri yakınında ticaret kolonisi kurar; binlerce ticari mektup bulunmuştur.", k:"kanitli", w:"Kültepe"}
+  ],
+  icatlar:[
+    {t:"MÖ 3500 civarı", b:"Tekerlek", m:"Mezopotamya ve çevresinde önce çömlekçilikte, sonra arabalarda kullanılır.", k:"kanitli", w:"Wheel"},
+    {t:"MÖ 3300 civarı", b:"Tunç (bronz)", m:"Bakır ile kalayın karıştırılmasıyla daha sağlam aletler ve silahlar yapılır.", k:"kanitli", w:"Bronze Age"},
+    {t:"MÖ 2000 civarı", b:"60’lık sayı sistemi", m:"Babillilerin sistemi bugün hâlâ saatte 60 dakika ve çemberde 360 derece olarak yaşar.", k:"kanitli", w:"Babylonian mathematics"}
+  ],
+  savaslar:[
+    {t:"MÖ 1274", b:"Kadeş Savaşı", s:"Mısır ile Hititler arasında Suriye üzerinde hâkimiyet mücadelesi.", n:"Kesin galip çıkmadı. MÖ 1259’da imzalanan Kadeş Antlaşması, bilinen en eski yazılı barış antlaşmalarındandır.", k:"kanitli", w:"Battle of Kadesh"},
+    {t:"MÖ 1200 civarı", b:"Troya Savaşı", s:"Homeros’a göre Truvalı Paris’in Helen’i kaçırması.", n:"Çanakkale’deki Hisarlık’ta yıkım katmanları var, ama destandaki savaşın birebir yaşandığı kanıtlanmamıştır.", k:"kismi", w:"Trojan War"},
+    {t:"MÖ 1200 civarı", b:"Tunç Çağı çöküşü", s:"Tartışmalı: kuraklık, depremler, Deniz Kavimleri ve ticaretin çöküşü.", n:"Hitit İmparatorluğu dahil pek çok devlet yıkıldı, şehirler terk edildi.", k:"kismi", w:"Late Bronze Age collapse"}
+  ],
+  peygamberler:["ibrahim","yusuf","eyup","musa","davud","suleyman"],
+  quiz:[
+    {s:"Çivi yazısını kim icat etti?", c:["Mısırlılar","Sümerler","Hititler","Fenikeliler"], d:1},
+    {s:"Kadeş Antlaşması kimler arasında yapıldı?", c:["Roma ve Kartaca","Mısır ve Hititler","Pers ve Yunan","Asur ve Babil"], d:1},
+    {s:"Saatin 60 dakika olması hangi uygarlıktan kalma?", c:["Babil","Çin","Roma","Maya"], d:0}
+  ]},
+
+{ id:"antik-cag", ad:"Antik Çağ", ad_en:"Antiquity", ad_es:"Antigüedad", tarih:"MÖ 800 – MS 476", renk:"#7A2E2E",
+  ozet:"Felsefe, demokrasi ve büyük imparatorluklar.",
+  olaylar:[
+    {t:"MÖ 776", b:"İlk Olimpiyatlar", m:"Antik Yunan’da Olimpia’da Zeus onuruna oyunlar düzenlenir.", k:"kanitli", w:"Ancient Olympic Games"},
+    {t:"MÖ 508", b:"Atina demokrasisi", m:"Yurttaşların meclis toplantılarında oy kullandığı düzen kurulur; kadınlar ve köleler dışarıda kalır.", k:"kanitli", w:"Athenian democracy"},
+    {t:"MÖ 221", b:"Çin’in birleşmesi", m:"Qin Shi Huang Çin’i tek imparatorluk altında toplar; ölçü birimlerini ve yazıyı standartlaştırır.", k:"kanitli", w:"Qin Shi Huang"},
+    {t:"MÖ 27", b:"Roma İmparatorluğu", m:"Augustus ilk Roma imparatoru olur.", k:"kanitli", w:"Augustus"},
+    {t:"476", b:"Batı Roma’nın çöküşü", m:"Son Batı Roma imparatoru tahttan indirilir; Doğu Roma (Bizans) bin yıl daha yaşar.", k:"kanitli", w:"Fall of the Western Roman Empire"}
+  ],
+  tarim:[
+    {t:"MÖ 1200 ve sonrası", b:"Demir aletler", m:"Demir saban ve oraklar daha sert toprakların işlenmesini sağlar.", k:"kanitli", w:"Iron Age"},
+    {t:"MÖ 2. yüzyıl ve sonrası", b:"Roma çiftlikleri (latifundia)", m:"Büyük toprak sahipleri köle emeğiyle zeytin, üzüm ve tahıl üretir.", k:"kanitli", w:"Latifundium"}
+  ],
+  ekonomi:[
+    {t:"MÖ 7. yüzyıl", b:"İlk madeni para", m:"Batı Anadolu’daki Lidya’da elektrumdan basılan paralar, bilinen ilk sikkelerdir.", k:"kanitli", w:"Lydia"},
+    {t:"MÖ 2. yüzyıl", b:"İpek Yolu", m:"Han Hanedanı döneminde Çin’den Akdeniz’e uzanan ticaret ağı kurulur.", k:"kanitli", w:"Silk Road"}
+  ],
+  icatlar:[
+    {t:"MÖ 1050 civarı", b:"Fenike alfabesi", m:"Bugünkü Latin, Yunan ve Arap alfabelerinin atası.", k:"kanitli", w:"Phoenician alphabet"},
+    {t:"MÖ 3. yüzyıl", b:"Arşimet", m:"Kaldıraç, kaldırma kuvveti ve matematikte büyük buluşlar.", k:"kanitli", w:"Archimedes"},
+    {t:"MÖ 312 ve sonrası", b:"Roma su kemerleri", m:"Roma betonuyla yapılan kemerler şehirlere kilometrelerce öteden su taşır.", k:"kanitli", w:"Roman aqueduct"},
+    {t:"MS 105", b:"Kâğıt", m:"Çinli Cai Lun kâğıt yapımını geliştirir; daha eski örnekler de bulunmuştur.", k:"kanitli", w:"Cai Lun"}
+  ],
+  savaslar:[
+    {t:"MÖ 499–449", b:"Pers Savaşları", s:"Anadolu’daki İyon kentlerinin Pers egemenliğine isyanı ve Atina’nın onlara destek vermesi.", n:"Maraton ve Salamis zaferleriyle Yunan kentleri bağımsız kaldı.", k:"kanitli", w:"Greco-Persian Wars"},
+    {t:"MÖ 334–323", b:"Büyük İskender’in seferleri", s:"Pers İmparatorluğu’nu yenme ve fetih arzusu.", n:"Mısır’dan Hindistan’a uzanan imparatorluk; Yunan kültürünün yayıldığı Helenistik çağ başladı.", k:"kanitli", w:"Wars of Alexander the Great"},
+    {t:"MÖ 264–146", b:"Pön Savaşları", s:"Roma ile Kartaca arasında Akdeniz hâkimiyeti.", n:"Kartaca yıkıldı; Roma Akdeniz’in tek gücü oldu.", k:"kanitli", w:"Punic Wars"}
+  ],
+  peygamberler:["yunus","yahya","isa"],
+  quiz:[
+    {s:"Bilinen ilk madeni paralar nerede basıldı?", c:["Roma","Lidya","Mısır","Çin"], d:1},
+    {s:"Pön Savaşları’nı kim kazandı?", c:["Kartaca","Roma","Pers","Yunan"], d:1},
+    {s:"Bugünkü alfabelerin atası hangisi?", c:["Fenike alfabesi","Hiyeroglif","Çivi yazısı","Runik"], d:0}
+  ]},
+
+{ id:"orta-cag", ad:"Orta Çağ", ad_en:"Middle Ages", ad_es:"Edad Media", tarih:"476 – 1453", renk:"#2E5A4A",
+  ozet:"Dinler, göçler, bilim merkezleri ve büyük devletler.",
+  olaylar:[
+    {t:"552", b:"Göktürk Devleti", m:"“Türk” adını taşıyan ilk devlet kurulur; Orhun Yazıtları bu dönemden kalır.", k:"kanitli", w:"First Turkic Khaganate"},
+    {t:"622", b:"Hicret", m:"Hz. Muhammed Mekke’den Medine’ye göç eder; Hicri takvim bu yılla başlar.", k:"kanitli", w:"Hijrah"},
+    {t:"1299", b:"Osmanlı Beyliği", m:"Osman Bey’in beyliği, ileride üç kıtaya yayılacak devletin temelidir.", k:"kanitli", w:"Ottoman Empire"},
+    {t:"1347–1351", b:"Kara Veba", m:"Veba salgını Avrupa nüfusunun yaklaşık üçte birini öldürür.", k:"kanitli", w:"Black Death"}
+  ],
+  tarim:[
+    {t:"8.–9. yüzyıl ve sonrası", b:"Üç tarla sistemi", m:"Avrupa’da tarlaların dönüşümlü ekilmesi verimi artırır.", k:"kanitli", w:"Crop rotation"},
+    {t:"8.–13. yüzyıl", b:"İslam dünyasında yeni ürünler", m:"Pamuk, şeker kamışı ve narenciye geniş bölgelere yayılır. Bunun bir “tarım devrimi” olup olmadığı tartışmalıdır.", k:"kismi", w:"Arab Agricultural Revolution"}
+  ],
+  ekonomi:[
+    {t:"9. yüzyıl ve sonrası", b:"Feodalizm", m:"Avrupa’da toprak sahibi soylular ile köylüler arasında koruma karşılığı emek düzeni.", k:"kanitli", w:"Feudalism"},
+    {t:"12.–13. yüzyıl", b:"Selçuklu kervansarayları", m:"Ticaret yollarına kurulan hanlar, tüccarları ve malları korur.", k:"kanitli", w:"Caravanserai"},
+    {t:"11.–15. yüzyıl", b:"Venedik deniz ticareti", m:"İtalyan şehir devletleri Doğu ile Batı arasındaki ticareti yönetir.", k:"kanitli", w:"Republic of Venice"}
+  ],
+  icatlar:[
+    {t:"9. yüzyıl", b:"Barut", m:"Çin’de keşfedilir; önce havai fişekte, sonra silahlarda kullanılır.", k:"kanitli", w:"Gunpowder"},
+    {t:"9. yüzyıl", b:"Cebir: Harezmi", m:"Bağdat’taki Beytülhikme’de çalışan Harezmi cebirin temelini atar; “algoritma” kelimesi onun adından gelir.", k:"kanitli", w:"Muhammad ibn Musa al-Khwarizmi"},
+    {t:"11. yüzyıl", b:"Pusula", m:"Çin’de denizcilikte kullanılmaya başlanır.", k:"kanitli", w:"Compass"},
+    {t:"1025", b:"İbn-i Sina’nın Tıp Kanunu", m:"Yüzyıllarca Doğu’da ve Avrupa’da tıp eğitiminin temel kitabı olur.", k:"kanitli", w:"The Canon of Medicine"}
+  ],
+  savaslar:[
+    {t:"1071", b:"Malazgirt Savaşı", s:"Bizans’ın Selçuklu akınlarını durdurma çabası.", n:"Selçuklu zaferi; Anadolu’ya Türk yerleşimi hızlandı.", k:"kanitli", w:"Battle of Manzikert"},
+    {t:"1096–1291", b:"Haçlı Seferleri", s:"Papa II. Urban’ın 1095 çağrısı, Kudüs’ü alma hedefi ve Bizans’ın yardım talebi.", n:"1187’de Selahaddin Kudüs’ü geri aldı; kalıcı Haçlı egemenliği kurulamadı, Doğu-Batı ticareti arttı.", k:"kanitli", w:"Crusades"},
+    {t:"1206–1260’lar", b:"Moğol fetihleri", s:"Cengiz Han’ın bozkır boylarını birleştirmesi ve genişleme isteği.", n:"Tarihin en büyük bitişik kara imparatorluğu; 1258’de Bağdat yıkıldı.", k:"kanitli", w:"Mongol invasions and conquests"},
+    {t:"1453", b:"İstanbul’un fethi", s:"Osmanlı’nın topraklarını birleştirme ve Bizans’ı ortadan kaldırma hedefi.", n:"Bizans sona erdi; birçok tarihçi bunu Orta Çağ’ın sonu sayar.", k:"kanitli", w:"Fall of Constantinople"}
+  ],
+  peygamberler:["muhammed"],
+  quiz:[
+    {s:"“Algoritma” kelimesi kimin adından gelir?", c:["İbn-i Sina","Harezmi","Farabi","Biruni"], d:1},
+    {s:"Malazgirt Savaşı hangi yıl oldu?", c:["1071","1453","1299","1176"], d:0},
+    {s:"Kara Veba Avrupa nüfusunun yaklaşık ne kadarını öldürdü?", c:["Onda birini","Üçte birini","Yarısından fazlasını","Hepsini"], d:1}
+  ]},
+
+{ id:"yeni-cag", ad:"Yeni Çağ", ad_en:"Early Modern Era", ad_es:"Edad Moderna", tarih:"1453 – 1789", renk:"#2F4F86",
+  ozet:"Keşifler, matbaa ve bilim devrimi.",
+  olaylar:[
+    {t:"1492", b:"Kolomb’un seferi", m:"Avrupa ile Amerika kıtası arasında kalıcı bağlantı kurulur.", k:"kanitli", w:"Voyages of Christopher Columbus"},
+    {t:"1517", b:"Reform", m:"Martin Luther’in tezleri Protestanlığın doğuşunu başlatır.", k:"kanitli", w:"Reformation"},
+    {t:"1520–1566", b:"Kanuni Sultan Süleyman", m:"Osmanlı en geniş sınırlarına yaklaşır.", k:"kanitli", w:"Suleiman the Magnificent"}
+  ],
+  tarim:[
+    {t:"1492 ve sonrası", b:"Kolomb Değişimi", m:"Patates, mısır ve domates Avrupa’ya; buğday, at ve sığır Amerika’ya gider. Dünya mutfağı değişir.", k:"kanitli", w:"Columbian exchange"}
+  ],
+  ekonomi:[
+    {t:"16.–18. yüzyıl", b:"Merkantilizm", m:"Devletler altın biriktirmeyi ve ihracatı zenginliğin ölçüsü sayar.", k:"kanitli", w:"Mercantilism"},
+    {t:"1602", b:"Hollanda Doğu Hindistan Şirketi", m:"Hisse senedi çıkaran ilk büyük şirketlerdendir.", k:"kanitli", w:"Dutch East India Company"},
+    {t:"16.–19. yüzyıl", b:"Atlantik köle ticareti", m:"12 milyondan fazla Afrikalı zorla Amerika’ya götürülür; insanlık tarihinin en büyük trajedilerinden biridir.", k:"kanitli", w:"Atlantic slave trade"}
+  ],
+  icatlar:[
+    {t:"1450 civarı", b:"Matbaa", m:"Gutenberg’in hareketli harfli baskı makinesi kitapları ucuzlatır.", k:"kanitli", w:"Printing press"},
+    {t:"1543", b:"Güneş merkezli model", m:"Kopernik, Dünya’nın Güneş’in etrafında döndüğünü öne süren kitabını yayımlar.", k:"kanitli", w:"Nicolaus Copernicus"},
+    {t:"1609–1610", b:"Galileo’nun teleskobu", m:"Jüpiter’in uydularını ve Ay’ın kraterlerini gözlemler.", k:"kanitli", w:"Galileo Galilei"},
+    {t:"1687", b:"Newton’un yerçekimi yasası", m:"Hareket ve evrensel çekim yasaları fiziğin temeli olur.", k:"kanitli", w:"Isaac Newton"}
+  ],
+  savaslar:[
+    {t:"1519–1521", b:"Aztek İmparatorluğu’nun fethi", s:"İspanyolların altın, toprak ve Hristiyanlığı yayma hedefi.", n:"Aztek İmparatorluğu yıkıldı; salgın hastalıklar yerli nüfusu büyük ölçüde azalttı.", k:"kanitli", w:"Spanish conquest of the Aztec Empire"},
+    {t:"1618–1648", b:"Otuz Yıl Savaşları", s:"Katolik ve Protestan devletler arasındaki din çatışması ve güç rekabeti.", n:"Vestfalya Barışı; modern egemen devletler sisteminin temeli atıldı.", k:"kanitli", w:"Thirty Years' War"},
+    {t:"1683", b:"Viyana Kuşatması", s:"Osmanlı’nın Orta Avrupa’ya ilerleme isteği.", n:"Osmanlı yenildi; 1699 Karlofça Antlaşması ile ilk büyük toprak kayıpları başladı.", k:"kanitli", w:"Battle of Vienna"}
+  ],
+  quiz:[
+    {s:"Matbaayı Avrupa’da kim geliştirdi?", c:["Galileo","Gutenberg","Newton","Luther"], d:1},
+    {s:"Patates Avrupa’ya hangi kıtadan geldi?", c:["Asya","Afrika","Amerika","Avustralya"], d:2},
+    {s:"Otuz Yıl Savaşları hangi barışla bitti?", c:["Vestfalya","Karlofça","Versay","Lozan"], d:0}
+  ]},
+
+{ id:"yakin-cag", ad:"Yakın Çağ", ad_en:"Modern Era", ad_es:"Edad Contemporánea", tarih:"1789 – 1991", renk:"#4A3A78",
+  ozet:"Makineler, devrimler ve dünya savaşları.",
+  olaylar:[
+    {t:"1789", b:"Fransız Devrimi", m:"Özgürlük, eşitlik ve kardeşlik fikirleri dünyaya yayılır.", k:"kanitli", w:"French Revolution"},
+    {t:"1923", b:"Türkiye Cumhuriyeti", m:"Mustafa Kemal Atatürk önderliğinde 29 Ekim’de cumhuriyet ilan edilir.", k:"kanitli", w:"Mustafa Kemal Atatürk"},
+    {t:"1969", b:"Ay’a ilk adım", m:"Apollo 11 ile Neil Armstrong Ay’a ayak basan ilk insan olur.", k:"kanitli", w:"Apollo 11"},
+    {t:"1989", b:"Berlin Duvarı’nın yıkılışı", m:"Doğu ile Batı Almanya’yı ayıran duvar yıkılır.", k:"kanitli", w:"Berlin Wall"}
+  ],
+  tarim:[
+    {t:"18. yüzyıl", b:"İngiliz Tarım Devrimi", m:"Yeni ekim yöntemleri ve makineler daha az işçiyle daha çok ürün sağlar.", k:"kanitli", w:"British Agricultural Revolution"},
+    {t:"1950–1960’lar", b:"Yeşil Devrim", m:"Yüksek verimli tohumlar ve gübreler milyonlarca insanı kıtlıktan kurtarır.", k:"kanitli", w:"Green Revolution"}
+  ],
+  ekonomi:[
+    {t:"1760 civarı ve sonrası", b:"Sanayi Devrimi", m:"Fabrikalar, kömür ve buhar gücüyle seri üretim başlar.", k:"kanitli", w:"Industrial Revolution"},
+    {t:"1929", b:"Büyük Buhran", m:"New York borsasının çöküşüyle dünya çapında ekonomik kriz yaşanır.", k:"kanitli", w:"Great Depression"},
+    {t:"1944", b:"Bretton Woods", m:"Savaş sonrası para düzeni kurulur; IMF ve Dünya Bankası doğar.", k:"kanitli", w:"Bretton Woods system"}
+  ],
+  icatlar:[
+    {t:"1769", b:"Watt’ın buhar makinesi", m:"Fabrikalara ve trenlere güç veren verimli makine.", k:"kanitli", w:"Watt steam engine"},
+    {t:"1876", b:"Telefon", m:"Alexander Graham Bell telefon patentini alır.", k:"kanitli", w:"Telephone"},
+    {t:"1903", b:"Uçak", m:"Wright kardeşler motorlu ilk kontrollü uçuşu yapar.", k:"kanitli", w:"Wright brothers"},
+    {t:"1928", b:"Penisilin", m:"Alexander Fleming ilk antibiyotiği keşfeder.", k:"kanitli", w:"Penicillin"}
+  ],
+  savaslar:[
+    {t:"1914–1918", b:"Birinci Dünya Savaşı", s:"Milliyetçilik, ittifak blokları, sömürge rekabeti ve Saraybosna suikastı.", n:"Osmanlı, Avusturya-Macaristan, Rus ve Alman imparatorlukları yıkıldı; harita yeniden çizildi.", k:"kanitli", w:"World War I"},
+    {t:"1919–1922", b:"Kurtuluş Savaşı", s:"Mondros Ateşkesi sonrası Anadolu’nun işgali.", n:"1923 Lozan Antlaşması ve Türkiye Cumhuriyeti’nin kuruluşu.", k:"kanitli", w:"Turkish War of Independence"},
+    {t:"1939–1945", b:"İkinci Dünya Savaşı", s:"Versay’ın ağır koşulları, faşizmin yükselişi ve Almanya’nın Polonya’yı işgali.", n:"Tarihin en ölümcül savaşı; Birleşmiş Milletler kuruldu, Soğuk Savaş başladı.", k:"kanitli", w:"World War II"},
+    {t:"1947–1991", b:"Soğuk Savaş", s:"ABD ile SSCB arasındaki ideolojik ve askeri rekabet.", n:"SSCB 1991’de dağıldı.", k:"kanitli", w:"Cold War"}
+  ],
+  quiz:[
+    {s:"Penisilini kim keşfetti?", c:["Pasteur","Fleming","Edison","Curie"], d:1},
+    {s:"Türkiye Cumhuriyeti hangi tarihte ilan edildi?", c:["23 Nisan 1920","29 Ekim 1923","30 Ağustos 1922","19 Mayıs 1919"], d:1},
+    {s:"Ay’a ilk ayak basan insan kim?", c:["Yuri Gagarin","Buzz Aldrin","Neil Armstrong","John Glenn"], d:2}
+  ]},
+
+{ id:"gunumuz", ad:"Günümüz", ad_en:"Today", ad_es:"Actualidad", tarih:"1991 – bugün", renk:"#1F6E78",
+  ozet:"İnternetle bağlanan dünya.",
+  olaylar:[
+    {t:"1991", b:"SSCB’nin dağılması", m:"Sovyetler Birliği 15 bağımsız devlete ayrılır.", k:"kanitli", w:"Dissolution of the Soviet Union"},
+    {t:"2020", b:"COVID-19 salgını", m:"Küresel salgın milyonlarca insanın ölümüne ve dünya çapında kapanmalara yol açar.", k:"kanitli", w:"COVID-19 pandemic"}
+  ],
+  tarim:[
+    {t:"1996 ve sonrası", b:"Genetiği değiştirilmiş ürünler", m:"GDO’lu mısır ve soya yaygınlaşır; etkileri hâlâ tartışılır.", k:"kanitli", w:"Genetically modified crops"},
+    {t:"2010’lar", b:"Dikey tarım", m:"Şehirlerde, kapalı alanlarda katlar hâlinde sebze yetiştirilir.", k:"kanitli", w:"Vertical farming"}
+  ],
+  ekonomi:[
+    {t:"1990’lar ve sonrası", b:"Küreselleşme", m:"Ticaret, üretim ve sermaye dünya çapında birbirine bağlanır.", k:"kanitli", w:"Globalization"},
+    {t:"2008", b:"Küresel finans krizi", m:"ABD’deki konut kredisi çöküşü dünya ekonomisini sarsar.", k:"kanitli", w:"2008 financial crisis"},
+    {t:"2009", b:"Bitcoin", m:"İlk yaygın kripto para ortaya çıkar.", k:"kanitli", w:"Bitcoin"}
+  ],
+  icatlar:[
+    {t:"1991", b:"Dünya Çapında Ağ (Web)", m:"Tim Berners-Lee’nin geliştirdiği web herkesin kullanımına açılır.", k:"kanitli", w:"World Wide Web"},
+    {t:"2003", b:"İnsan Genom Projesi", m:"İnsan DNA’sının haritası büyük ölçüde çıkarılır.", k:"kanitli", w:"Human Genome Project"},
+    {t:"2007", b:"Akıllı telefonlar", m:"İnternet cebe girer, gündelik hayat değişir.", k:"kanitli", w:"Smartphone"},
+    {t:"2020’ler", b:"Üretken yapay zekâ", m:"Metin, resim ve kod üreten yapay zekâ araçları yaygınlaşır.", k:"kanitli", w:"Generative artificial intelligence"}
+  ],
+  savaslar:[
+    {t:"1990–1991", b:"Körfez Savaşı", s:"Irak’ın Kuveyt’i işgali.", n:"ABD öncülüğündeki koalisyon Kuveyt’i kurtardı.", k:"kanitli", w:"Gulf War"},
+    {t:"2001–2021", b:"Afganistan Savaşı", s:"11 Eylül 2001 saldırıları.", n:"2021’de yabancı güçler çekildi ve Taliban yeniden yönetimi ele geçirdi.", k:"kanitli", w:"War in Afghanistan (2001–2021)"},
+    {t:"2011–2024", b:"Suriye İç Savaşı", s:"2011 protestolarının sert biçimde bastırılması.", n:"Milyonlarca insan yerinden edildi; Aralık 2024’te Esad yönetimi devrildi.", k:"kanitli", w:"Syrian civil war"}
+  ],
+  quiz:[
+    {s:"Web’i kim geliştirdi?", c:["Bill Gates","Tim Berners-Lee","Steve Jobs","Elon Musk"], d:1},
+    {s:"SSCB hangi yıl dağıldı?", c:["1989","1991","1995","2001"], d:1},
+    {s:"İlk yaygın kripto para hangisi?", c:["Ethereum","Bitcoin","Dogecoin","Litecoin"], d:1}
+  ]}
+];
+
+/* ==================================================================
+   PEYGAMBERLER
+   ================================================================== */
+const PEYGAMBERLER = [
+  {id:"adem", b:"Hz. Âdem", w:"Adam", kitaplar:"Tevrat, İncil (Kitab-ı Mukaddes), Kur’an", donem:"Dini anlatıya göre ilk insan", k:"dini",
+   kanit:"Tarihsel veya arkeolojik kanıt yoktur; inanç konusudur. Bilim insanlığın kökenini evrimle açıklar.", mezar:"Bilinmiyor. Bazı geleneklerde El Halil (Hebron) gibi yerler anılır."},
+  {id:"nuh", b:"Hz. Nuh", w:"Noah", kitaplar:"Tevrat, Kur’an", donem:"Tarihi belirsiz", k:"dini",
+   kanit:"Benzer bir tufan hikâyesi Mezopotamya’daki Gılgamış Destanı’nda da var. Dünya çapında bir tufana dair jeolojik kanıt yoktur; bölgesel büyük seller ileri sürülür.", mezar:"Geleneksel türbeler: Cizre (Şırnak) ve Nahçıvan."},
+  {id:"ibrahim", b:"Hz. İbrahim", w:"Abraham", kitaplar:"Tevrat, İncil, Kur’an", donem:"Geleneğe göre MÖ 2000–1800 civarı", k:"dini",
+   kanit:"Yahudilik, Hristiyanlık ve İslam’ın ortak atası sayılır. Kendisine dair doğrudan arkeolojik kanıt yoktur.", mezar:"El Halil’de (Hebron) Makpela Mağarası / Harem-i İbrahim."},
+  {id:"yusuf", b:"Hz. Yusuf", w:"Joseph (Genesis)", kitaplar:"Tevrat, Kur’an", donem:"Geleneğe göre MÖ 2. binyıl", k:"dini",
+   kanit:"Mısır kayıtlarında Yusuf’a doğrudan işaret eden bir belge bulunmamıştır.", mezar:"Geleneğe göre Nablus’taki Yusuf’un Mezarı."},
+  {id:"eyup", b:"Hz. Eyüp", w:"Job (biblical figure)", kitaplar:"Tevrat (Eyüp Kitabı), Kur’an", donem:"Tarihi belirsiz", k:"dini",
+   kanit:"Sabrıyla anılır; tarihsel kanıt yoktur.", mezar:"Geleneksel yerler: Şanlıurfa (Eyyübnebi) ve Umman."},
+  {id:"musa", b:"Hz. Musa", w:"Moses", kitaplar:"Tevrat, İncil, Kur’an", donem:"Geleneğe göre MÖ 13. yüzyıl civarı", k:"dini",
+   kanit:"Mısır’dan çıkışa ve Musa’ya dair Mısır kaynaklarında doğrudan kanıt bulunmamıştır; tarihçilerin çoğu anlatının ayrıntılarını kanıtlanmamış sayar.", mezar:"Tevrat’a göre yeri bilinmez. İslami gelenekte Eriha yakınındaki Nebi Musa makamı."},
+  {id:"davud", b:"Hz. Davud", w:"David", kitaplar:"Tevrat, İncil, Kur’an", donem:"Geleneğe göre MÖ 1000 civarı", k:"kismi",
+   kanit:"MÖ 9. yüzyıla ait Tel Dan Steli’nde “Davud Hanedanı” ifadesi geçer. Bu, Davud adında bir kralın varlığına işaret eder; hayatının ayrıntıları kanıtlanmamıştır.", mezar:"Kudüs’te Siyon Dağı’ndaki geleneksel mezar (tarihçiler yapıyı Orta Çağ’a tarihler)."},
+  {id:"suleyman", b:"Hz. Süleyman", w:"Solomon", kitaplar:"Tevrat, İncil, Kur’an", donem:"Geleneğe göre MÖ 10. yüzyıl", k:"dini",
+   kanit:"Kendisine doğrudan işaret eden bir yazıt bulunmamıştır; arkeologlar arasında tartışma sürer.", mezar:"Kesin yeri bilinmiyor; Kudüs’le ilgili gelenekler var."},
+  {id:"yunus", b:"Hz. Yunus", w:"Jonah", kitaplar:"Tevrat, İncil, Kur’an", donem:"Geleneğe göre MÖ 8. yüzyıl", k:"dini",
+   kanit:"Gönderildiği Ninova gerçek bir Asur şehridir, ancak Yunus’a dair tarihsel kanıt yoktur.", mezar:"Musul’daki Nebi Yunus Camii; 2014’te IŞİD tarafından yıkıldı."},
+  {id:"yahya", b:"Hz. Yahya", w:"John the Baptist", kitaplar:"İncil, Kur’an", donem:"MS 1. yüzyıl başı", k:"kismi",
+   kanit:"1. yüzyıl Yahudi tarihçisi Josephus ondan söz eder; tarihçilerin çoğu yaşadığını kabul eder.", mezar:"Şam’daki Emevi Camii’nde başına ait olduğuna inanılan türbe."},
+  {id:"isa", b:"Hz. İsa", w:"Jesus", kitaplar:"İncil, Kur’an", donem:"MÖ 4 civarı – MS 30 civarı", k:"kismi",
+   kanit:"Romalı tarihçi Tacitus ve Josephus ondan söz eder. Tarihçilerin büyük çoğunluğu tarihsel bir kişi olarak yaşadığını kabul eder; mucizeler ve diriliş inanç konusudur.", mezar:"Hristiyan inancına göre Kudüs’teki Kutsal Kabir Kilisesi (diriliş yeri). İslam inancına göre öldürülmemiş, göğe yükseltilmiştir."},
+  {id:"muhammed", b:"Hz. Muhammed", w:"Muhammad", kitaplar:"Kur’an", donem:"570 civarı – 632", k:"kanitli",
+   kanit:"Yaşadığı güçlü biçimde belgelenmiştir: erken Kur’an el yazmaları (Birmingham el yazması 568–645 arasına tarihlenir) ile dönemin Süryani ve Bizans kaynakları.", mezar:"Medine’de Mescid-i Nebevi."}
+];
+
+/* ==================================================================
+   DİNLER
+   ================================================================== */
+const DINLER = [
+  {b:"Hinduizm", w:"Hinduism", ortaya:"MÖ 1500 civarı (Vedik dönem)", kutsal:"Vedalar, Upanişadlar, Bhagavad Gita", m:"Tek bir kurucusu yoktur. Dharma, karma ve yeniden doğuş inancı merkezdedir."},
+  {b:"Yahudilik", w:"Judaism", ortaya:"MÖ 2. binyıl sonu – 1. binyıl", kutsal:"Tanah (Tevrat dahil), Talmud", m:"Bilinen en eski tek tanrılı dinlerden. Hz. İbrahim ve Hz. Musa merkezi figürlerdir."},
+  {b:"Zerdüştlük", w:"Zoroastrianism", ortaya:"MÖ 2.–1. binyıl (tarih tartışmalı)", kutsal:"Avesta", m:"Zerdüşt’ün öğretisi; iyilik ile kötülüğün mücadelesi ana temadır. Pers İmparatorluğu’nda önemliydi."},
+  {b:"Budizm", w:"Buddhism", ortaya:"MÖ 5. yüzyıl civarı", kutsal:"Tripitaka (Pali Kanonu), Mahayana sutraları", m:"Siddhartha Gautama (Buda) tarafından Hindistan’da kuruldu. Acıdan kurtuluş ve nirvana hedeflenir."},
+  {b:"Konfüçyüsçülük", w:"Confucianism", ortaya:"MÖ 6.–5. yüzyıl", kutsal:"Analektler (Konuşmalar)", m:"Konfüçyüs’ün ahlak ve toplum öğretisi. Çin, Kore ve Japonya kültürünü derinden etkiledi."},
+  {b:"Hristiyanlık", w:"Christianity", ortaya:"MS 1. yüzyıl", kutsal:"Kitab-ı Mukaddes (Eski ve Yeni Ahit)", m:"Hz. İsa’nın öğretisine dayanır. Bugün dünyanın en çok takipçisi olan dinidir."},
+  {b:"İslam", w:"Islam", ortaya:"MS 610 (ilk vahiy)", kutsal:"Kur’an", m:"Hz. Muhammed’e indirildiğine inanılan Kur’an’a dayanır. Dünyanın en çok takipçisi olan ikinci dinidir."},
+  {b:"Sihizm", w:"Sikhism", ortaya:"15. yüzyıl sonu", kutsal:"Guru Granth Sahib", m:"Guru Nanak tarafından Pencap’ta kuruldu. Tek Tanrı inancı ve eşitlik vurgulanır."}
+];
+
+/* ==================================================================
+   DÜNYA SAATLERİ
+   ================================================================== */
+const SEHIRLER = [
+  ["İstanbul","Istanbul","Estambul","Europe/Istanbul"], ["Londra","London","Londres","Europe/London"],
+  ["Paris","Paris","París","Europe/Paris"], ["Madrid","Madrid","Madrid","Europe/Madrid"],
+  ["Moskova","Moscow","Moscú","Europe/Moscow"], ["Kahire","Cairo","El Cairo","Africa/Cairo"],
+  ["Kudüs","Jerusalem","Jerusalén","Asia/Jerusalem"], ["Mekke","Mecca","La Meca","Asia/Riyadh"],
+  ["Dubai","Dubai","Dubái","Asia/Dubai"], ["Yeni Delhi","New Delhi","Nueva Delhi","Asia/Kolkata"],
+  ["Pekin","Beijing","Pekín","Asia/Shanghai"], ["Tokyo","Tokyo","Tokio","Asia/Tokyo"],
+  ["Sidney","Sydney","Sídney","Australia/Sydney"], ["São Paulo","São Paulo","São Paulo","America/Sao_Paulo"],
+  ["New York","New York","Nueva York","America/New_York"], ["Meksiko","Mexico City","Ciudad de México","America/Mexico_City"],
+  ["Los Angeles","Los Angeles","Los Ángeles","America/Los_Angeles"]
+];
+
+/* ---------------- Aşağısını değiştirmene gerek yok ---------------- */
+let dil = "tr";
+try { dil = localStorage.getItem("dil") || "tr"; } catch(e){}
+const L = () => T[dil];
+const $ = id => document.getElementById(id);
+const icerik = $("icerik");
+let saatZamanlayici = null;
+
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function cagAdi(c){ return dil==="en" ? c.ad_en : dil==="es" ? c.ad_es : c.ad; }
+function wikiLink(w){ return "https://en.wikipedia.org/wiki/" + encodeURIComponent(w.replace(/ /g,"_")); }
+
+/* Wikipedia’dan resim yükleme (görününce) */
+const resimOnbellek = {};
+const gozcu = "IntersectionObserver" in window ? new IntersectionObserver(girisler => {
+  girisler.forEach(g => { if(g.isIntersecting){ gozcu.unobserve(g.target); resimYukle(g.target); } });
+}, {rootMargin:"200px"}) : null;
+
+async function resimYukle(fig){
+  const w = fig.dataset.w;
+  try{
+    if(!(w in resimOnbellek)){
+      const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(w.replace(/ /g,"_")));
+      const j = await r.json();
+      resimOnbellek[w] = j.thumbnail ? j.thumbnail.source : null;
+    }
+    const src = resimOnbellek[w];
+    if(!src) return;
+    const img = el("img"); img.src = src; img.alt = fig.dataset.alt || w; img.loading = "lazy";
+    fig.prepend(img); fig.classList.add("hazir");
+  }catch(e){}
+}
+function resimAlani(w, alt){
+  const fig = el("figure"); fig.dataset.w = w; fig.dataset.alt = alt;
+  fig.append(el("figcaption", null, "Wikimedia Commons"));
+  gozcu ? gozcu.observe(fig) : resimYukle(fig);
+  return fig;
+}
+function rozet(k){ return el("span", "rozet " + k, L()[k]); }
+function kaynakSatiri(w){
+  const p = el("p","kaynak"); p.append(L().kaynak + ": ");
+  const a = el("a", null, "Wikipedia – " + w); a.href = wikiLink(w); a.target="_blank"; a.rel="noopener";
+  p.append(a); return p;
+}
+
+function bilgiKarti(o, id){
+  const k = el("article","kart"); k.id = id;
+  if(o.t) k.append(el("div","tarih",o.t));
+  k.append(el("h3",null,o.b), rozet(o.k));
+  if(o.m) k.append(el("p",null,o.m));
+  if(o.s){
+    const dl = el("dl");
+    dl.append(el("dt",null,L().sebep), el("dd",null,o.s), el("dt",null,L().sonuc), el("dd",null,o.n));
+    k.append(dl);
+  }
+  k.append(resimAlani(o.w, o.b), kaynakSatiri(o.w));
+  return k;
+}
+function peygamberKarti(p){
+  const k = el("article","kart"); k.id = "p-" + p.id;
+  k.append(el("h3",null,p.b), rozet(p.k));
+  const dl = el("dl");
+  [["donem",p.donem],["kitaplar",p.kitaplar],["kanit",p.kanit],["mezar",p.mezar]].forEach(([a,v]) => dl.append(el("dt",null,L()[a]), el("dd",null,v)));
+  k.append(dl, resimAlani(p.w, p.b), kaynakSatiri(p.w));
+  return k;
+}
+function ceviriNotu(){ if(L().ceviri) icerik.append(el("p","duyuru",L().ceviri)); }
+
+/* ---------- Sayfalar ---------- */
+function anaSayfa(){
+  icerik.append(el("h1",null,"İnsanlığın İzi"), el("p","giris",L().giris));
+  const kutu = el("div","hat-kutu"), hat = el("div","hat");
+  CAGLAR.forEach(c => {
+    const a = el("a","dugum"); a.href = "#cag-" + c.id; a.style.setProperty("--renk", c.renk);
+    a.append(el("span","nokta"), el("b",null,cagAdi(c)), el("small",null,c.tarih));
+    hat.append(a);
+  });
+  kutu.append(hat); icerik.append(kutu);
+  const ks = el("div","kisayol");
+  [["peygamberler",L().pey,L().pGiris],["dinler",L().din,L().dGiris],["saatler",L().saat,L().sGiris],["sor",L().sor,L().sorGiris]].forEach(([h,b,m]) => {
+    const a = el("a"); a.href = "#" + h; a.append(el("b",null,b), el("span",null,m)); ks.append(a);
+  });
+  icerik.append(ks);
+}
+
+function cagSayfasi(id){
+  const c = CAGLAR.find(x => x.id === id); if(!c) return anaSayfa();
+  const bas = el("div","baslik-cag"); bas.style.setProperty("--renk", c.renk);
+  bas.append(el("h1",null,cagAdi(c)), el("p","tarih",c.tarih), el("p","giris",c.ozet));
+  icerik.append(bas); ceviriNotu();
+  ["olaylar","tarim","ekonomi","icatlar","savaslar"].forEach(bol => {
+    if(!c[bol]) return;
+    icerik.append(el("h2",null,L()[bol]));
+    const liste = el("div","liste");
+    c[bol].forEach((o,i) => liste.append(bilgiKarti(o, c.id+"-"+bol+"-"+i)));
+    icerik.append(liste);
+  });
+  if(c.peygamberler){
+    icerik.append(el("h2",null,L().peygamberler));
+    const liste = el("div","liste");
+    c.peygamberler.forEach(pid => { const p = PEYGAMBERLER.find(x=>x.id===pid); if(p) liste.append(peygamberKarti(p)); });
+    icerik.append(liste);
+  }
+  if(c.quiz) icerik.append(testKutusu(c.quiz));
+}
+
+function testKutusu(sorular){
+  const kutu = el("section","test");
+  function kur(){
+    kutu.innerHTML = "";
+    kutu.append(el("h2",null,"🧠 " + L().test));
+    let cevaplanan = 0, dogru = 0;
+    const sonuc = el("p","sonuc");
+    sorular.forEach(q => {
+      const s = el("div","soru"); s.append(el("p",null,q.s));
+      const dugmeler = q.c.map((secim, i) => {
+        const d = el("button","secenek",secim); d.type = "button";
+        d.onclick = () => {
+          dugmeler.forEach(x => x.disabled = true);
+          dugmeler[q.d].classList.add("dogru");
+          if(i === q.d) dogru++; else d.classList.add("yanlis");
+          if(++cevaplanan === sorular.length){
+            const oran = dogru / sorular.length;
+            sonuc.textContent = L().puan(dogru, sorular.length) + " " + (oran===1?L().m3:oran>=.66?L().m2:oran>=.33?L().m1:L().m0);
+            const t = el("button","dugme",L().tekrar); t.type="button"; t.onclick = kur;
+            kutu.append(t);
+          }
+        };
+        s.append(d); return d;
+      });
+      kutu.append(s);
+    });
+    kutu.append(sonuc);
+  }
+  kur(); return kutu;
+}
+
+function peygamberlerSayfasi(){
+  icerik.append(el("h1",null,L().pey), el("p","giris",L().pGiris)); ceviriNotu();
+  const liste = el("div","liste"); PEYGAMBERLER.forEach(p => liste.append(peygamberKarti(p))); icerik.append(liste);
+}
+function dinlerSayfasi(){
+  icerik.append(el("h1",null,L().din), el("p","giris",L().dGiris)); ceviriNotu();
+  const liste = el("div","liste");
+  DINLER.forEach((d,i) => {
+    const k = el("article","kart"); k.id = "din-" + i;
+    k.append(el("h3",null,d.b));
+    const dl = el("dl"); dl.append(el("dt",null,L().ortaya), el("dd",null,d.ortaya), el("dt",null,L().kutsal), el("dd",null,d.kutsal));
+    k.append(dl, el("p",null,d.m), resimAlani(d.w, d.b), kaynakSatiri(d.w));
+    liste.append(k);
+  });
+  icerik.append(liste);
+}
+function saatlerSayfasi(){
+  icerik.append(el("h1",null,L().saat), el("p","giris",L().sGiris));
+  const izgara = el("div","saatler"); icerik.append(izgara);
+  const yerel = {tr:"tr-TR", en:"en-GB", es:"es-ES"}[dil];
+  const kutular = SEHIRLER.map(s => {
+    const k = el("div","saat"), ad = el("b",null,s[{tr:0,en:1,es:2}[dil]]), z = el("div","zaman"), t = el("small");
+    k.append(ad,z,t); izgara.append(k); return {z,t,tz:s[3]};
+  });
+  function guncelle(){
+    const simdi = new Date();
+    kutular.forEach(k => {
+      const saat = +new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:k.tz}).format(simdi);
+      k.z.textContent = (saat>=6 && saat<18 ? "☀️ " : "🌙 ") + new Intl.DateTimeFormat(yerel,{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:k.tz}).format(simdi);
+      k.t.textContent = new Intl.DateTimeFormat(yerel,{weekday:"long",day:"numeric",month:"long",timeZone:k.tz}).format(simdi);
+    });
+  }
+  guncelle(); saatZamanlayici = setInterval(guncelle, 1000);
+}
+
+/* ---------- Site içi arama ---------- */
+const DIZIN = [];
+CAGLAR.forEach(c => {
+  ["olaylar","tarim","ekonomi","icatlar","savaslar"].forEach(bol => (c[bol]||[]).forEach((o,i) =>
+    DIZIN.push({b:o.b, alt:c.ad + (o.t ? " · " + o.t : ""), metin:[o.t,o.b,o.m,o.s,o.n].join(" "), git:"cag-"+c.id, hedef:c.id+"-"+bol+"-"+i})));
+});
+PEYGAMBERLER.forEach(p => DIZIN.push({b:p.b, alt:"Peygamberler", metin:[p.b,p.kitaplar,p.kanit,p.mezar,p.donem].join(" "), git:"peygamberler", hedef:"p-"+p.id}));
+DINLER.forEach((d,i) => DIZIN.push({b:d.b, alt:"Dinler", metin:[d.b,d.kutsal,d.m,d.ortaya].join(" "), git:"dinler", hedef:"din-"+i}));
+
+function sitedeAra(q){
+  const f = q.toLocaleLowerCase("tr").trim(); if(!f) return [];
+  const kelimeler = f.split(/\s+/).filter(k => k.length > 1);
+  return DIZIN.map(x => { const m = x.metin.toLocaleLowerCase("tr"); return {x, p:kelimeler.filter(k => m.includes(k)).length}; })
+    .filter(r => r.p > 0).sort((a,b) => b.p - a.p).map(r => r.x);
+}
+function sonucListesi(sonuclar){
+  const liste = el("div","liste");
+  sonuclar.forEach(r => {
+    const a = el("a","kart"); a.href = "#" + r.git; a.style.textDecoration = "none"; a.style.color = "inherit";
+    a.onclick = e => { e.preventDefault(); git(r.git, r.hedef); };
+    a.append(el("h3",null,r.b), el("span","tarih",r.alt)); liste.append(a);
+  });
+  return liste;
+}
+function aramaSayfasi(q){
+  icerik.innerHTML = "";
+  icerik.append(el("h1",null,L().aramaSonuc(q)));
+  const s = sitedeAra(q);
+  icerik.append(s.length ? sonucListesi(s.slice(0,30)) : el("p","bos",L().sonucYok));
+}
+
+/* ---------- Bana Sor (site + Wikipedia, ücretsiz) ---------- */
+function sorSayfasi(){
+  icerik.append(el("h1",null,L().sor), el("p","giris",L().sorGiris));
+  const form = el("form","sor-form"), inp = el("input"), btn = el("button","dugme",L().sorDugme);
+  inp.type = "text"; inp.placeholder = L().sorYer; inp.setAttribute("aria-label", L().sor); btn.type = "submit";
+  form.append(inp, btn); const cevap = el("div","cevap"); icerik.append(form, cevap);
+  form.onsubmit = async e => {
+    e.preventDefault(); const q = inp.value.trim(); if(!q) return;
+    cevap.innerHTML = ""; cevap.append(el("p","bos",L().yukleniyor));
+    const site = sitedeAra(q).slice(0,3);
+    let wikiKart = null;
+    try{
+      const lang = dil;
+      const r = await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&format=json&origin=*&srlimit=1`);
+      const j = await r.json(); const bas = j.query && j.query.search[0] && j.query.search[0].title;
+      if(bas){
+        const s = await (await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(bas.replace(/ /g,"_"))}`)).json();
+        wikiKart = el("article","kart");
+        wikiKart.append(el("h3",null,s.title), el("p",null,s.extract || ""));
+        if(s.thumbnail){ const fig = el("figure","hazir"), img = el("img"); img.src = s.thumbnail.source; img.alt = s.title; fig.append(img); wikiKart.append(fig); }
+        const p = el("p","kaynak"); p.append(L().kaynak + ": "); const a = el("a",null,"Wikipedia – " + s.title);
+        a.href = s.content_urls ? s.content_urls.desktop.page : "#"; a.target="_blank"; a.rel="noopener"; p.append(a); wikiKart.append(p);
+      }
+    }catch(err){}
+    cevap.innerHTML = "";
+    if(wikiKart){ cevap.append(el("h2",null,L().wiki), wikiKart); }
+    if(site.length){ cevap.append(el("h2",null,L().sitede), sonucListesi(site)); }
+    if(!wikiKart && !site.length) cevap.append(el("p","bos",L().bulunamadi));
+  };
+}
+
+/* ---------- Yönlendirme ---------- */
+function git(rota, hedef){
+  $("ara").value = "";
+  if(location.hash === "#" + rota) ciz(hedef); else { bekleyenHedef = hedef; location.hash = rota; }
+}
+let bekleyenHedef = null;
+function ciz(hedef){
+  clearInterval(saatZamanlayici);
+  icerik.innerHTML = "";
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith("cag-")) cagSayfasi(h.slice(4));
+  else if(h === "peygamberler") peygamberlerSayfasi();
+  else if(h === "dinler") dinlerSayfasi();
+  else if(h === "saatler") saatlerSayfasi();
+  else if(h === "sor") sorSayfasi();
+  else anaSayfa();
+  menuCiz(h);
+  const hed = hedef || bekleyenHedef; bekleyenHedef = null;
+  if(hed){ const e = $(hed); if(e){ e.classList.add("vurgu"); e.scrollIntoView({block:"start"}); return; } }
+  window.scrollTo(0,0);
+}
+function menuCiz(h){
+  const m = $("menu"); m.innerHTML = "";
+  [["",L().ana],["peygamberler",L().pey],["dinler",L().din],["saatler",L().saat],["sor",L().sor]].forEach(([r,ad]) => {
+    const a = el("a", (h===r || (r==="" && (h==="" || h.startsWith("cag-")))) ? "aktif" : null, ad); a.href = "#" + r; m.append(a);
+  });
+}
+function dilUygula(){
+  document.documentElement.lang = dil;
+  $("dil").value = dil;
+  $("ara").placeholder = L().araYer; $("ara").setAttribute("aria-label", L().araYer);
+  $("altbilgi").textContent = L().alt;
+}
+
+$("dil").onchange = e => { dil = e.target.value; try{ localStorage.setItem("dil", dil); }catch(err){} dilUygula(); ciz(); };
+$("ara").addEventListener("input", e => { const q = e.target.value.trim(); if(q.length >= 2){ clearInterval(saatZamanlayici); aramaSayfasi(q); } else if(!q) ciz(); });
+window.addEventListener("hashchange", () => ciz());
+dilUygula(); ciz();
+</script>
+</body>
+</html>
